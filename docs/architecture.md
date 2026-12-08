@@ -124,7 +124,9 @@ Both modes still enforce local intent deduplication and Sonos confirmation autho
 
 ## Mapping and policy knobs
 
-- `mapping`: `linear`, `cappedLinear`, or `piecewise`.
+- `mapping`: `linear`, `capped_linear`, or `piecewise` (the stored `type`). A stored volume
+  above 100, in a curve point, in the `capped_linear` maximum or in `maximumSonosVolume`, is
+  refused when the configuration is read, so the file counts as invalid.
 - `maximumSonosVolume`: global safety cap before write.
 - `synchronizeMute` and `muteSpeakerAtZeroVolume`: mute behavior.
 - `followDefaultAudioDevice` vs `fixedAudioDeviceId`: local endpoint selection.

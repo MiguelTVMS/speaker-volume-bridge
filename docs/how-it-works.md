@@ -121,7 +121,9 @@ do not create write loops.
 - `twoWaySynchronization`: controls direction mode.
 - `synchronizeMute`: includes mute as part of local intent application.
 - `muteSpeakerAtZeroVolume`: forces muted state at local zero volume.
-- `mapping`: `linear`, `cappedLinear`, or `piecewise`.
+- `mapping`: `linear`, `capped_linear`, or `piecewise` (the stored `type`). A stored volume
+  above 100, in a curve point, in the `capped_linear` maximum or in `maximumSonosVolume`, is
+  refused when the configuration is read, so the file counts as invalid.
 - `maximumSonosVolume`: global cap on Sonos target.
 - `followDefaultAudioDevice` vs `fixedAudioDeviceId`: output selection strategy.
 - `fallbackPolling`: enables fallback polling when callback-driven state is not
